@@ -65,5 +65,5 @@ Creating an integration-test in most cases only require some simple steps:
 
 1. [Fork](https://docs.github.com/en/github/getting-started-with-github/fork-a-repo) the Tycho repository
 2. create a new branch (name it e.g. `issue_<number>_reproducer`)
-2. Create a new project folder and add a test case as described in the [CONTRIBUTING](https://github.com/eclipse/tycho/blob/master/CONTRIBUTING.md#writing-tycho-integration-tests) document
-3.push your changes and create a pull-request
+3. Create a new project folder and add a test case as described in the [CONTRIBUTING](https://github.com/eclipse/tycho/blob/master/CONTRIBUTING.md#writing-tycho-integration-tests) document
+4.push your changes and create a pull-request
