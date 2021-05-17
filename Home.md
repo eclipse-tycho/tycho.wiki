@@ -57,3 +57,13 @@ If you want to use the latest development version of Tycho, update the <tt>tycho
 
 </settings>
 ```
+
+# Providing an integration test
+
+Often the best way to get a problem fixed is providing a project reproducing the problem. Even better providing it in the form of an integration test that way it is ensured that the problem do not arise any time later again.
+Creating an integration-test in most cases only require some simple steps:
+
+1. [Fork](https://docs.github.com/en/github/getting-started-with-github/fork-a-repo) the Tycho repository
+2. create a new branch (name it e.g. `issue_<number>_reproducer`)
+2. Create a new project folder and add a test case as described in the [CONTRIBUTING](https://github.com/eclipse/tycho/blob/master/CONTRIBUTING.md#writing-tycho-integration-tests) document
+3.push your changes and create a pull-request
