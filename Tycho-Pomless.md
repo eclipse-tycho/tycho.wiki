@@ -1,0 +1,2 @@
+# Useful Tips
+* You can output the generated poms with the following option: `-Dpolyglot.dump.pom=pom.xml` just keep in mind that pom.xml takes precedence over pomless configuration, so maybe choose a different name if you only like to use this for debug purpose!
