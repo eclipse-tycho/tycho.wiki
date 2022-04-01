@@ -32,6 +32,7 @@ If you want to use the latest development version of Tycho, update the <tt>tycho
 </pluginRepositories>
 ```
 
+## Configure snapshots repository globally
 **If you using the tycho-pomless extension** or you want to make the Tycho development version available in all your builds, you need to add the tycho-snapshots repository in your settings.xml instead:
 
 ```
