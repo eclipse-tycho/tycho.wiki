@@ -2,7 +2,7 @@
 To use the Tycho build extension, add the following configuration in your parent POM:
 ```
 <properties>
-   <tycho-version>2.3.0</tycho-version>
+   <tycho-version>2.7.3</tycho-version>
 </properties>
 
 <build>
