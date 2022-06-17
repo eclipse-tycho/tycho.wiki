@@ -11,6 +11,19 @@ pom.model.groupId=my.group.id
 pom.model.artifactId=my.custom.artifact.id
 ```
 
+There are even [more properties](https://github.com/takari/polyglot-maven/blob/master/polyglot-common/src/main/java/org/sonatype/maven/polyglot/mapping/Mapping.java#L26-L33) supported, here is a full list:
+
+```
+pom.model.name = <custom name of the module>
+pom.model.description = <custom description of the module>
+pom.model.url = <project page of the module>
+pom.model.packaging = <different packaging type> (not much useful here)
+pom.model.version = <custom version of the module>
+pom.model.groupId = <custom group id of the module>
+pom.model.artifactId = <custom artifact id of the module>
+pom.model.property.<custom property> = <custom value> ( you can use multiple of those to configure additional properties in the pom>
+```
+
 Use Case:
 - A project with multiple _features_ or _plugins_ directories.
 
@@ -40,3 +53,4 @@ project
  +- releng
  +- products
 ```
+
