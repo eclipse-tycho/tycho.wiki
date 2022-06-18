@@ -21,7 +21,7 @@ pom.model.packaging = <different packaging type> (not much useful here)
 pom.model.version = <custom version of the module>
 pom.model.groupId = <custom group id of the module>
 pom.model.artifactId = <custom artifact id of the module>
-pom.model.property.<custom property> = <custom value> ( you can use multiple of those to configure additional properties in the pom>
+pom.model.property.<custom property> = <custom value> ( see 'Define Properties' section below)
 ```
 
 Use Case:
@@ -54,3 +54,20 @@ project
  +- products
 ```
 
+# Define Properties
+
+You can define properties for a Maven-module by adding entries like `pom.model.property.<custom-property-id> = <custom value>` to the `build.properties` file in the same directory like the polyglot file. Each entry results in one property and as many (distinct) entries as desired can be added.
+
+Example:
+The following entries in a `build.properties` file
+```
+pom.model.property.my-property = a-value
+pom.model.property.another.flag = true
+```
+is equivalent to the following properties-section in the polyglot-pom within the same directory:
+```
+<properties>
+  <my-property>a-value</my-property>
+  <another.flag>true</another.flag>
+</properties>
+```
