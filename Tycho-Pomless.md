@@ -71,3 +71,41 @@ is equivalent to the following properties-section in the polyglot-pom within the
   <another.flag>true</another.flag>
 </properties>
 ```
+
+# Declare Test-Plugins
+
+By default Tycho-pomless detects a Plug-in as 'Test Plug-in' if its `Bundle-SymbolicName` ends with ".test" or ".tests" and accordingly assigns it the packaging-type `eclipse-test-plugin` in the polyglot file.
+
+In case your 'Test Plug-in' does not comply with that naming-convention (or a matching Plug-in is not meant to be a 'Test Plug-in'), you can enforce the project's packaging-type using a `pom.model.packaging` entry in the project's `build.properties` file:
+
+To enforce a 'Test Plug-in' set
+```
+pom.model.packaging = eclipse-test-plugin
+```
+To enforce a ordinary Plug-in set
+```
+pom.model.packaging = eclipse-plugin
+```
+This is equivalent to a `<packaging>eclipse-(test-)plugin</packaging>` element in a `pom.xml`.
+
+# Specify Parent path
+
+By default Maven/Tycho-pomless assumes a project's parent in the parent directory.
+You can specify the relative path to the project's parent using a `tycho.pomless.parent = <custom path to parent>` entry in the `build.properties` file. The parent's `groupId`, `artifactId` and `version` (GAV) is read from the pom encountered at the specified location.
+As usual the file name is assumed to be `pom.xml` if a directory is specified.
+
+For example:
+```
+tycho.pomless.parent = ../releng/common-parent
+```
+is equivalent to a pom.xml with content
+```
+<parent>
+	<groupId>foo.bar</groupId>
+	<artifactId>parent</artifactId>
+	<version>1.2.3-SNAPSHOT</version>
+	<relativePath>../releng/common-parent</relativePath>
+</parent>
+```
+Assuming the GAV in the pom at `../releng/common-parent/pom.xml` is `foo.bar:parent:1.2.3-SNAPSHOT`.
+
