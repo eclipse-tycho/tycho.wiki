@@ -1,4 +1,9 @@
-# Introduction
+# Documentation
+
+The latest version of Tycho's modules documentation is at https://tycho.eclipseprojects.io/doc/latest/.
+
+# How to start
+
 To use the Tycho build extension, add the following configuration in your parent POM:
 ```
 <properties>
