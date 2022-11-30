@@ -5,9 +5,9 @@ The latest version of Tycho's modules documentation is at https://tycho.eclipsep
 # How to start
 
 To use the Tycho build extension, add the following configuration in your parent POM:
-```
+```xml
 <properties>
-   <tycho-version>2.7.3</tycho-version>
+   <tycho-version>2.7.5</tycho-version>
 </properties>
 
 <build>
@@ -28,7 +28,7 @@ See the [release notes](https://github.com/eclipse/tycho/blob/master/RELEASE_NOT
 
 If you want to use the latest development version of Tycho, update the <tt>tycho-version</tt> property accordingly and add the following Maven repository containing the Tycho snapshots in your parent POM:
 
-```
+```xml
 <pluginRepositories>
    <pluginRepository>
       <id>tycho-snapshots</id>
@@ -40,7 +40,7 @@ If you want to use the latest development version of Tycho, update the <tt>tycho
 ## Configure snapshots repository globally
 **If you using the tycho-pomless extension** or you want to make the Tycho development version available in all your builds, you need to add the tycho-snapshots repository in your settings.xml instead:
 
-```
+```xml
 <settings>
    <profiles>
       <profile>
@@ -70,6 +70,6 @@ Often the best way to get a problem fixed is providing a project reproducing the
 Creating an integration-test in most cases only require some simple steps:
 
 1. [Fork](https://docs.github.com/en/github/getting-started-with-github/fork-a-repo) the Tycho repository
-2. create a new branch (name it e.g. `issue_<number>_reproducer`)
+2. Create a new branch (name it e.g. `issue_<number>_reproducer`)
 3. Create a new project folder and add a test case as described in the [CONTRIBUTING](https://github.com/eclipse/tycho/blob/master/CONTRIBUTING.md#writing-tycho-integration-tests) document
-4. push your changes and create a pull-request
+4. Push your changes and create a pull-request
