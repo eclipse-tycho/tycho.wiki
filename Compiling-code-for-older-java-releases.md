@@ -1,6 +1,6 @@
 # Compiling code for older java releases
 
-Tycho requires Java 11 to run the build, but you can still use older jdks to build your code using toolchains.
+Tycho requires Java 17 to run the build, but you can still use older jdks to build your code using toolchains.
 Just keep in mind the following:
 
 1. Compiling for old releases is made available **on a best effort basis** and support for non-modular JVM (JDK < 9) will likely be [dropped in Tycho 3.x line](https://github.com/eclipse/tycho/issues/522)
