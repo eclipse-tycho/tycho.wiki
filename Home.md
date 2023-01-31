@@ -7,7 +7,7 @@ The latest version of Tycho's modules documentation is at https://tycho.eclipsep
 To use the Tycho build extension, add the following configuration in your parent POM:
 ```xml
 <properties>
-   <tycho-version>2.7.5</tycho-version>
+   <tycho-version>3.0.1</tycho-version>
 </properties>
 
 <build>
