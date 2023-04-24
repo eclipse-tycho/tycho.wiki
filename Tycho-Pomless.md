@@ -29,29 +29,45 @@ Use Case:
 
 Example:
 ```
-project
- +- component A
- |   +- plugins
- |   |   + plugin1
+project/
+ +- component-A/
+ |   +- plugins/
+ |   |   + plugin1/
  |   |   + ...
- |   |   + build.properties
+ |   |   + build.properties     containing
+ |   |                            pom.model.artifactId=component-a.features
+ |   |                            tycho.pomless.parent=../../pom.xml
  |   |
- |   +- features
- |       + feature1
+ |   +- features/
+ |       + feature1/
  |       + ...
- |       + build.properties
+ |       + build.properties     containing
+ |                                pom.model.artifactId=component-A.features
+ |                                tycho.pomless.parent=../../pom.xml
  |
- +- component B
- |   +- plugins
+ +- component-B/
+ |   +- plugins/
  |   |   + ...
- |   |   + build.properties
+ |   |   + build.properties     containing
+ |   |                            pom.model.artifactId=component-B.plugins
+ |   |                            tycho.pomless.parent=../../pom.xml
  |   |
- |   +- features
+ |   +- features/
  |       + ...
- |       + build.properties
+ |       + build.properties     containing
+ |                                pom.model.artifactId=component-B.features
+ |                                tycho.pomless.parent=../../pom.xml
  |
- +- releng
- +- products
+ +- releng/
+ +- products/
+ +- pom.xml             parent.pom with module entries for 
+                            <module>component-A/plugins</module>
+                            <module>component-A/features</module>
+                            <module>component-B/plugins</module>
+                            <module>component-B/features</module>
+                            <module>releng</module>
+                            <module>products</module>
+                            
 ```
 
 # Define Properties
