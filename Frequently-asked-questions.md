@@ -3,7 +3,7 @@
 Often times eclipse.org redirects P2 repository requests to a another P2 mirror repository.
 This mirror might be broken, unavailable or mirroring might not be desired.
 
-To disable the usage of P2 mirrors and force all downloads to go directly to the specified server specify the following maven command line parameter>
+To disable the usage of P2 mirrors and force all downloads to go directly to the specified server specify the following maven command line parameter.
 
 `-Dtycho.disableP2Mirrors=true`
 
