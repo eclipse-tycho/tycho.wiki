@@ -1,4 +1,4 @@
-# How do I disable P2 mirrors?
+## How do I disable P2 mirrors?
 
 Often times eclipse.org redirects P2 repository requests to a another P2 mirror repository.
 This mirror might be broken, unavailable or mirroring might not be desired.
@@ -28,7 +28,7 @@ It is also possible to set this property in a user/global settings.xml file. Her
 
 Whether to use proxy or not is environment-specific configuration and as such does not belong in a pom.xml in the source tree.
 
-# Where can I find the Maven generated documentation for the Tycho plug-ins?
+## Where can I find the Maven generated documentation for the Tycho plug-ins?
 
 The documentation is available at:
 
