@@ -27,3 +27,9 @@ It is also possible to set this property in a user/global settings.xml file. Her
 ```
 
 Whether to use proxy or not is environment-specific configuration and as such does not belong in a pom.xml in the source tree.
+
+# Where can I find the Maven generated documentation for the Tycho plug-ins?
+
+The documentation is available at:
+
+https://tycho.eclipseprojects.io/doc/latest/
