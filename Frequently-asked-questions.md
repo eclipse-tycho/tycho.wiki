@@ -33,3 +33,41 @@ Whether to use proxy or not is environment-specific configuration and as such do
 The documentation is available at:
 
 https://tycho.eclipseprojects.io/doc/latest/
+
+## How do I use a different compiler version
+
+Tycho always ships with latest Eclipse Compiler release by default. If you want you can always use an older (or never) release of Eclipse Compiler with this configuration:
+
+```xml
+<plugin>
+  <groupId>org.eclipse.tycho</groupId>
+  <artifactId>tycho-compiler-plugin</artifactId>
+  <version>${tycho-version}</version>
+  <dependencies>
+    <dependency>
+      <groupId>org.eclipse.jdt</groupId>
+      <artifactId>ecj</artifactId>
+      <version><!-- Your version here --></version>
+    </dependency>
+  </dependencies>
+</plugin>
+```
+
+For example you can find all released versions here: https://mvnrepository.com/artifact/org.eclipse.jdt/ecj
+
+Snapshot releases can be found here: https://repo.eclipse.org/content/repositories/eclipse-snapshots/org/eclipse/jdt/ecj
+
+### Using `javac` as compiler
+As an alternative you can use `javac` as the compiler backend with Tycho:
+
+```xml
+<plugin>
+	<groupId>org.eclipse.tycho</groupId>
+	<artifactId>tycho-compiler-plugin</artifactId>
+	<version>${tycho.version}</version>
+	<configuration>
+		<compilerId>javac</compilerId>
+	</configuration>
+</plugin>
+```
+
