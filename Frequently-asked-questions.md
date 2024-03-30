@@ -1,5 +1,7 @@
 ## How do I disable P2 mirrors?
 
+<details><summary>Solution:</summary>
+
 Often times eclipse.org redirects P2 repository requests to a another P2 mirror repository.
 This mirror might be broken, unavailable or mirroring might not be desired.
 
@@ -28,13 +30,21 @@ It is also possible to set this property in a user/global settings.xml file. Her
 
 Whether to use proxy or not is environment-specific configuration and as such does not belong in a pom.xml in the source tree.
 
+</details>
+
 ## Where can I find the Maven generated documentation for the Tycho plug-ins?
+
+<details><summary>Solution:</summary>
 
 The documentation is available at:
 
 https://tycho.eclipseprojects.io/doc/latest/
 
+</details>
+
 ## How do I use a different compiler version
+
+<details><summary>Solution:</summary>
 
 Tycho always ships with latest Eclipse Compiler release by default. If you want you can always use an older (or never) release of Eclipse Compiler with this configuration:
 
@@ -58,6 +68,7 @@ For example you can find all released versions here: https://mvnrepository.com/a
 Snapshot releases can be found here: https://repo.eclipse.org/content/repositories/eclipse-snapshots/org/eclipse/jdt/ecj
 
 ### Using `javac` as compiler
+
 As an alternative you can use `javac` as the compiler backend with Tycho:
 
 ```xml
@@ -71,7 +82,11 @@ As an alternative you can use `javac` as the compiler backend with Tycho:
 </plugin>
 ```
 
+</details>
+
 ## How to convert an old-style update site (with a `site.xml` file) into a p2 update site?
+
+<details><summary>Solution:</summary>
 
 An old-style update site (containing a `site.xml` file) can be converted into a p2 update site in order to use it in a Tycho build in one of the following ways:
 * **Mirror** (remote or local) old-style update site as p2 update site:
@@ -160,3 +175,5 @@ An old-style update site (containing a `site.xml` file) can be converted into a 
       </plugins>
   </build>
   ```
+
+</details>
