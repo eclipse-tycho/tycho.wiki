@@ -71,3 +71,92 @@ As an alternative you can use `javac` as the compiler backend with Tycho:
 </plugin>
 ```
 
+## How to convert an old-style update site (with a `site.xml` file) into a p2 update site?
+
+An old-style update site (containing a `site.xml` file) can be converted into a p2 update site in order to use it in a Tycho build in one of the following ways:
+* **Mirror** (remote or local) old-style update site as p2 update site:
+
+  ```xml
+  <build>
+      <plugins>
+          <plugin>
+              <groupId>org.eclipse.tycho.extras</groupId>
+              <artifactId>tycho-p2-extras-plugin</artifactId>
+  
+              <!-- use Tycho 3.0.5, as mirroring of old-style update sites is no longer supported since 4.0.0 -->
+              <version>3.0.5</version>
+  
+              <executions>
+                  <execution>
+                      <id>mirror-update-sites</id>
+                      <phase>process-resources</phase>
+                      <goals>
+                          <goal>mirror</goal>
+                      </goals>
+                      <configuration>
+  
+                          <!-- sources: what to mirror and convert -->
+                          <source>
+                              <repository>
+                                  <url>https://zipeditor.sourceforge.net/update</url>
+                              </repository>
+                              <!-- more update sites... -->
+                          </source>
+  
+                          <!-- optional: convert only the following install units -->
+                          <ius>
+                              <iu>
+                                  <id>zipeditor.feature.group</id>
+                              </iu>
+                              <!-- more install units... -->
+                          </ius>
+  
+                          <!-- optional: only latest version -->
+                          <latestVersionOnly>true</latestVersionOnly>
+  
+                          <!-- output directory: target/reopsitory/ (${project.build.directory}/repository)
+                               or specify the output directory as follows:
+                          <destination>${project.basedir}/out</destination>
+                          -->
+  
+                      </configuration>
+                  </execution>
+  
+              </executions>
+          </plugin>
+      </plugins>
+  </build>
+  ```
+* Convert **local** old-style update site:
+
+  ```xml
+  <build>
+      <plugins>
+          <plugin>
+              <groupId>org.eclipse.tycho.extras</groupId>
+              <artifactId>tycho-p2-extras-plugin</artifactId>
+              <version>${tycho-version}</version>
+              <executions>
+                  <execution>
+                      <id>generate-full-metadata</id>
+                      <phase>compile</phase>
+                      <goals>
+                          <goal>publish-features-and-bundles</goal>
+                      </goals>
+                      <configuration>
+  
+                          <!-- input repository: -->
+                          <sourceLocation>${project.basedir}/in</sourceLocation>
+  
+                          <!-- output repository: target/repository/
+                               or specify the output directory as follows: -->
+                          <metadataRepositoryLocation>${project.basedir}/out</metadataRepositoryLocation>
+                          <artifactRepositoryLocation>${project.basedir}/out</artifactRepositoryLocation>
+  
+                      </configuration>
+                  </execution>
+              </executions>
+          </plugin>
+      </plugins>
+  </build>
+  ```
