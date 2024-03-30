@@ -1,4 +1,4 @@
-## How do I disable P2 mirrors?
+## How to disable P2 mirrors?
 
 <details><summary>Solution:</summary>
 
@@ -32,17 +32,17 @@ Whether to use proxy or not is environment-specific configuration and as such do
 
 </details>
 
-## Where can I find the Maven generated documentation for the Tycho plug-ins?
+## Where is the documentation for the Tycho plug-ins?
 
 <details><summary>Solution:</summary>
 
-The documentation is available at:
+The Maven generated documentation is available at:
 
 https://tycho.eclipseprojects.io/doc/latest/
 
 </details>
 
-## How do I use a different compiler version
+## How to use a different compiler version or a compiler like `javac`?
 
 <details><summary>Solution:</summary>
 
@@ -88,7 +88,8 @@ As an alternative you can use `javac` as the compiler backend with Tycho:
 
 <details><summary>Solution:</summary>
 
-An old-style update site (containing a `site.xml` file) can be converted into a p2 update site in order to use it in a Tycho build in one of the following ways:
+Old-style update sites (containing a `site.xml` file) can not be resolved in a Tycho build (causing the error message `The p2 repository at ... contains partial IUs (see above) from an old style update site which cannot be used for dependency resolution`). To convert an old-style update site into a p2 repository, do one of the following:
+
 * **Mirror** (remote or local) old-style update site as p2 update site:
 
   ```xml
