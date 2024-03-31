@@ -93,16 +93,21 @@ Old-style update sites (containing a `site.xml` file) can not be resolved in a T
 * **Mirror** (remote or local) old-style update site as p2 update site:
 
   ```xml
+  <properties>
+
+      <!-- use Tycho 3.0.5, as mirroring of old-style update sites is no longer supported since 4.0.0 -->
+      <tycho-version>3.0.5</tycho-version>
+
+  </properties>
   <build>
       <plugins>
           <plugin>
               <groupId>org.eclipse.tycho.extras</groupId>
               <artifactId>tycho-p2-extras-plugin</artifactId>
-  
-              <!-- use Tycho 3.0.5, as mirroring of old-style update sites is no longer supported since 4.0.0 -->
-              <version>3.0.5</version>
-  
+              <version>${tycho-version}</version>
               <executions>
+
+                  <!-- step 1: mirror old-style update site(s) (containing partial IUs) -->
                   <execution>
                       <id>mirror-update-sites</id>
                       <phase>process-resources</phase>
@@ -110,7 +115,7 @@ Old-style update sites (containing a `site.xml` file) can not be resolved in a T
                           <goal>mirror</goal>
                       </goals>
                       <configuration>
-  
+
                           <!-- sources: what to mirror and convert -->
                           <source>
                               <repository>
@@ -118,26 +123,65 @@ Old-style update sites (containing a `site.xml` file) can not be resolved in a T
                               </repository>
                               <!-- more update sites... -->
                           </source>
-  
-                          <!-- optional: convert only the following install units -->
+
+                          <!-- optional: only the following install units -->
                           <ius>
                               <iu>
                                   <id>zipeditor.feature.group</id>
                               </iu>
                               <!-- more install units... -->
                           </ius>
-  
+
                           <!-- optional: only latest version -->
                           <latestVersionOnly>true</latestVersionOnly>
-  
+
                           <!-- output directory: target/reopsitory/ (${project.build.directory}/repository)
-                               or specify the output directory as follows:
+                               or specify the output directory as follows (needs also be adapted in step 2 and 3):
                           <destination>${project.basedir}/out</destination>
                           -->
-  
+
                       </configuration>
                   </execution>
-  
+
+                  <!-- step 2: see below (via maven-antrun-plugin) -->
+
+                  <!-- step 3: recreate the full p2 metadata for the mirrored artifacts -->
+                  <execution>
+                      <id>generate-full-metadata</id>
+                      <phase>compile</phase>
+                      <goals>
+                          <goal>publish-features-and-bundles</goal>
+                      </goals>
+                      <configuration>
+                          <sourceLocation>${project.build.directory}/repository</sourceLocation>
+                          <metadataRepositoryLocation>${project.build.directory}/repository</metadataRepositoryLocation>
+                          <artifactRepositoryLocation>${project.build.directory}/repository</artifactRepositoryLocation>
+                      </configuration>
+                  </execution>
+
+              </executions>
+          </plugin>
+          <plugin>
+              <groupId>org.apache.maven.plugins</groupId>
+              <artifactId>maven-antrun-plugin</artifactId>
+              <version>3.1.0</version>
+              <executions>
+
+                  <!-- step 2: strip all p2 metadata (as it contains partial IUs) -->
+                  <execution>
+                      <id>remove-incomplete-metadata</id>
+                      <phase>process-resources</phase>
+                      <goals>
+                          <goal>run</goal>
+                      </goals>
+                      <configuration>
+                          <target>
+                              <delete file="${project.build.directory}/repository/content.jar"/>
+                              <delete file="${project.build.directory}/repository/artifacts.jar"/>
+                          </target>
+                      </configuration>
+                  </execution>
+
               </executions>
           </plugin>
       </plugins>
