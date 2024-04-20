@@ -8,16 +8,17 @@ Thats where the Tycho Pomless Build Extension can help to dramatically reduce th
 
 To enable pomless builds, create a folder named .mvn in the root of your build-tree and inside this folder a file named 'extensions.xml' with the following content:
 
+```xml
  <?xml version="1.0" encoding="UTF-8"?>
  <extensions>
   <extension>
     <groupId>org.eclipse.tycho.extras</groupId>
     <artifactId>tycho-pomless</artifactId>
-    <version>1.5.1</version>
+    <version>3.0.5</version>
   </extension>
  </extensions>
-
-You probably want to check if a newer version is available as mentioned here in the example. Due to the nature of a build-extension you can't use properties from maven files, but System-properties if desired to specify the version actually used. From now on you can omit pom.xml files for the following cases.
+```
+You probably want to check if a [newer version](https://search.maven.org/artifact/org.eclipse.tycho.extras/tycho-pomless) is available as mentioned here in the example. Due to the nature of a build-extension you can't use properties from maven files, but System-properties if desired to specify the version actually used. From now on you can omit pom.xml files for the following cases.
 
 ## general assumptions of tycho pomless
 * if there is a pom.xml in the folder, tycho pomless simply do nothing so you always have the choice to override tycho-pomless if needed
