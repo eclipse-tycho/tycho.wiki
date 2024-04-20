@@ -1,8 +1,8 @@
 # Tycho Pomless Build Extension
 
-Tycho is used to building Eclipse plug-ins, features, update sites, RCP applications and OSGi bundles with Maven. Maven itself requires some maven-related meta-data like artifact/group id, versions, plugins to use, and packaging types. Most of that meta-data is already available in the various files (MANIFEST.MF, feature.xml, product-file and so on) and actually Tycho requires that these metadata is synchronized in some extent, for example the pom.xml version must always match the MANIFEST.MF version. This leads to duplication of information and frustration of developers normally using the PDE-IDE for development as they must create "useless" pom.xml files and keep things in sync, builds fail late because inconsistencies are only detected when the actual bundle is built.
+Tycho is used to build Eclipse plug-ins, features, update sites, RCP applications and OSGi bundles with Maven. Maven itself requires some maven-related metadata like artifact/group id, versions, plugins to use, and packaging types. Most of that metadata is already available in the various files (MANIFEST.MF, feature.xml, product-file and so on) and actually Tycho requires this metadata to be synchronized to some extent, for example the pom.xml version must always match the MANIFEST.MF version. This leads to duplication of information and frustration of developers normally using the PDE-IDE for development as they must create "useless" pom.xml files and keep things in sync, builds fail late because inconsistencies are only detected when the actual bundle is built.
 
-That's where the Tycho Pomless Build Extension can help to dramatically reduce the required configuration overhead, as all the boiler-plate xml-code could be generated automatically if you want to follow (and accept) some common patterns of deriving maven coordinates from OSGi-Artifacts.
+That's where the Tycho Pomless Build Extension can help to dramatically reduce the required configuration overhead, as all the boilerplate XML code could be generated automatically if you want to follow (and accept) some common patterns of deriving maven coordinates from OSGi-Artifacts.
 
 ## Enabling pomless for your build
 
@@ -32,7 +32,7 @@ If you are using a target file, you can build that pomless if you follow these r
 * either there is only one target file in the folder
 * or the target to use is named like the folder
 
-Tycho pomless will the generate the following maven coordinates for this:
+Tycho pomless will then generate the following maven coordinates for this:
 version: inherited from the parent
 artifactId: name of used target file without the .target extension
 name: name of the target
@@ -129,7 +129,7 @@ If you are using the [[pomless aggregation of modules]], you can reference the g
 
 # FAQ
 ## Why Tycho Pomless? Shouldn't it be just Tycho?
-Even though they closely relate to each other, tycho-pomless is, contrary to Tycho, a build-extension that can be used independently of Tycho (you can even use different versions of tycho-pomless and tycho) and only generates the necessary meta-data out of the RCP artifacts that is then used to actually do the build.
+Even though they closely relate to each other, tycho-pomless is, contrary to Tycho, a build-extension that can be used independently of Tycho (you can even use different versions of tycho-pomless and tycho) and only generates the necessary metadata out of the RCP artifacts that is then used to actually do the build.
 Because of this, Tycho-pomless can't read configurations from maven poms (as these are not parsed at the time Tycho pomless kicks in), and only offers a subset of whole Tycho, but if you feel something is missing, feel free to open a bug here https://bugs.eclipse.org/bugs/enter_bug.cgi?product=Tycho
 
 ## What are all those files starting with a dot I see during the build?
