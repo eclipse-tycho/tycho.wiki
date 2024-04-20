@@ -12,13 +12,13 @@ To enable pomless builds, create a folder named **.mvn** in the root of your bui
 <?xml version="1.0" encoding="UTF-8"?>
 <extensions>
   <extension>
-    <groupId>org.eclipse.tycho.extras</groupId>
-    <artifactId>tycho-pomless</artifactId>
+    <groupId>org.eclipse.tycho</groupId>
+    <artifactId>tycho-build</artifactId>
     <version>3.0.5</version>
   </extension>
 </extensions>
 ```
-You probably want to check if a [newer version](https://search.maven.org/artifact/org.eclipse.tycho.extras/tycho-pomless) than the one mentioned here in the example is available. Due to the nature of a build-extension you can't use properties from maven files, but System-properties if desired to specify the version actually used. From now on you can omit pom.xml files for the following cases.
+You probably want to check if a [newer version](https://search.maven.org/artifact/org.eclipse.tycho/tycho-build) than the one mentioned here in the example is available. Due to the nature of a build-extension you can't use properties from maven files, but System-properties if desired to specify the version actually used. From now on you can omit pom.xml files for the following cases.
 
 ## general assumptions of tycho pomless
 * if there is a pom.xml in the folder, tycho pomless simply does nothing so you always have the choice to override tycho-pomless if needed
