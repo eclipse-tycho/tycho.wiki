@@ -60,7 +60,7 @@ to either force the detection as a test bundle or to deny it to be detected as a
 
 Currently, it is not possible to configure this more, this is tracked in https://bugs.eclipse.org/bugs/show_bug.cgi?id=552370
 
-'''Structured Build''': In a structured build, you would locate bundles under tests/<bsn>
+**Structured Build**: In a structured build, you would locate bundles under tests/<bsn>
 
 ## Building features pomless
 If a folder contains a feature.xml, tycho-pomless assumes this is a feature project and will generate the following maven-coordinates for you:
@@ -77,7 +77,7 @@ If a folder contains a category.xml, tycho-pomless assumes this is an update-sit
 * artifactId: <name of folder>.eclipse-repository
 * name: <name of folder>.eclipse-repository
 
-'''Structured Build''': In a structured build, you would locate updatesites under sites/<desired artifactId prefix>
+**Structured Build**: In a structured build, you would locate updatesites under sites/<desired artifactId prefix>
 
 ### Products
 If a folder contains a *.product file, tycho-pomless assumes this is a product project and will generate the following maven-coordinates for you:
