@@ -9,14 +9,14 @@ That's where the Tycho Pomless Build Extension can help to dramatically reduce t
 To enable pomless builds, create a folder named **.mvn** in the root of your build-tree and inside this folder a file named 'extensions.xml' with the following content:
 
 ```xml
- <?xml version="1.0" encoding="UTF-8"?>
- <extensions>
+<?xml version="1.0" encoding="UTF-8"?>
+<extensions>
   <extension>
     <groupId>org.eclipse.tycho.extras</groupId>
     <artifactId>tycho-pomless</artifactId>
     <version>3.0.5</version>
   </extension>
- </extensions>
+</extensions>
 ```
 You probably want to check if a [newer version](https://search.maven.org/artifact/org.eclipse.tycho.extras/tycho-pomless) than the one mentioned here in the example is available. Due to the nature of a build-extension you can't use properties from maven files, but System-properties if desired to specify the version actually used. From now on you can omit pom.xml files for the following cases.
 
