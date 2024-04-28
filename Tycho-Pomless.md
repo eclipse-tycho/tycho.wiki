@@ -14,11 +14,35 @@ To enable pomless builds, create a folder named **.mvn** in the root of your bui
   <extension>
     <groupId>org.eclipse.tycho</groupId>
     <artifactId>tycho-build</artifactId>
-    <version>3.0.5</version>
+    <version>4.0.7</version>
   </extension>
 </extensions>
 ```
-You probably want to check if a [newer version](https://search.maven.org/artifact/org.eclipse.tycho/tycho-build) than the one mentioned here in the example is available. Due to the nature of a build-extension you can't use properties from maven files, but System-properties if desired to specify the version actually used. From now on you can omit pom.xml files for the following cases.
+You probably want to check if a newer version is available at https://oss.sonatype.org/. 
+Make sure you have Sonatype repository configured:
+
+```xml
+<repositories>
+  <repository>
+    <id>sonatype.release</id>
+    <name>Sonatype maven release repository</name>
+    <url>https://oss.sonatype.org/content/repositories/releases/</url>
+    <snapshots>
+      <enabled>false</enabled>
+    </snapshots>
+  </repository>
+  <repository>
+    <id>sonatype.snapshot</id>
+    <name>Sonatype maven snapshot repository</name>
+    <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+    <snapshots>
+      <updatePolicy>daily</updatePolicy>
+    </snapshots>
+  </repository>
+</repositories>
+```
+
+Due to the nature of a build-extension you can't use properties from maven files, but System-properties if desired to specify the version actually used. From now on you can omit pom.xml files for the following cases.
 
 ## general assumptions of tycho pomless
 * if there is a pom.xml in the folder, tycho pomless simply does nothing so you always have the choice to override tycho-pomless if needed
