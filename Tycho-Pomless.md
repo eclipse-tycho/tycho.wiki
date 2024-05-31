@@ -48,7 +48,7 @@ Due to the nature of a build-extension you can't use properties from maven files
 * if there is a pom.xml in the folder, tycho pomless simply does nothing so you always have the choice to override tycho-pomless if needed
 * the group id is always inherited from the parent, this can't be overridden currently (see https://github.com/takari/polyglot-maven/issues/193)
 * the parent is always assumed to be in the default location (../pom.xml), you can override this (see section 'Advanced parent pom configurations')
-* even though you can choose the build structure as you like, it is recommended to follow the [[Tycho/pomless/Structured Build]] approach as you can then benefit from the simplest configuration
+* even though you can choose the build structure as you like, it is recommended to follow the [Structured Build](https://tycho.eclipseprojects.io/doc/latest/StructuredBuild.html)] approach as you can then benefit from the simplest configuration
 
 ## Define target platform configuration pomless
 You can define your target as you like according to https://wiki.eclipse.org/Tycho/Target_Platform 
