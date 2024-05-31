@@ -141,7 +141,7 @@ You can, to some extent, configure how tycho tries to infer the parent:
 * define a system-property tycho.pomless.parent (defaults to "..") that configures the global default for searching parent poms (similar to tycho.localArtifacts this can't be configured in pom directly because of the early phase this is required)
 * you can define tycho.pomless.parent inside build.properties of individual bundle/fragment
 
-If you are using the [[pomless aggregation of modules]], you can reference the generated parent the following way:
+If you are using the [pomless aggregation of modules](#pomless-aggregation-of-modules), you can reference the generated parent the following way:
 ```xml
  <parent>
   <groupId>...</groupId>
