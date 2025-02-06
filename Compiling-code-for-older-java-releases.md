@@ -17,5 +17,22 @@ Tycho contains one example of an integration test that is using a JDK8 you can f
 <useJDK>BREE</useJDK>
 <deriveReleaseCompilerArgumentFromTargetLevel>false</deriveReleaseCompilerArgumentFromTargetLevel>
 ```
+## Configuring an older ECJ for compiling to older java target levels:
 
+For general configuration of the compiler see [here](https://github.com/eclipse-tycho/tycho/wiki/Frequently-asked-questions#how-to-use-a-different-compiler-version-or-a-compiler-like-javac), since version 3.39.0 of ECJ it does no longer support target levels < 1.8 if you need that configure Tycho like that:
+
+```xml
+<plugin>
+  <groupId>org.eclipse.tycho</groupId>
+  <artifactId>tycho-compiler-plugin</artifactId>
+  <version>${tycho-version}</version>
+  <dependencies>
+    <dependency>
+      <groupId>org.eclipse.jdt</groupId>
+      <artifactId>ecj</artifactId>
+      <version>3.38.0</version>
+    </dependency>
+  </dependencies>
+</plugin>
+```
 
