@@ -74,4 +74,4 @@ Creating an integration-test in most cases only require some simple steps:
 3. Create a new project folder and add a test case as described in the [CONTRIBUTING](https://github.com/eclipse/tycho/blob/master/CONTRIBUTING.md#writing-tycho-integration-tests) document
 4. Push your changes and create a pull-request
 
-Additionally we offer a [skill](https://github.com/eclipse-tycho/tycho/tree/main/.github/skills/tycho-its) that can be used with AI Agents to create/modify integration tests.
+Additionally we offer a [skill](https://github.com/eclipse-tycho/tycho/tree/main/.agents/skills/tycho-its) that can be used with AI Agents to create/modify integration tests.
